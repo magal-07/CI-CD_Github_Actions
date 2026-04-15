@@ -1,0 +1,36 @@
+name: Continuous Integration
+
+# Налаштування тригерів
+on:
+  push:
+    branches:
+      - main  # Спрацьовує при кожному push у main 
+  workflow_dispatch: # Додає можливість ручного запуску 
+
+jobs:
+  my_first_job:
+    runs-on: ubuntu-latest # Вибір ОС Linux 
+
+    steps:
+      # Клонування проєкту 
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # Встановлення Java JDK 
+      - name: Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      # Завантаження залежностей та компіляція 
+      - name: Install Dependencies
+        run: mvn compile
+
+      # Створення білду 
+      - name: Build application
+        run: mvn package -DskipTests
+
+      # Запуск юніт-тестів 
+      - name: Test application
+        run: mvn test
